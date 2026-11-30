@@ -1,0 +1,23 @@
+name: Build VST3 Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DVOICESYNTH_COPY_AFTER_BUILD=OFF
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceSynth-VST3-Windows
+          path: build/VoiceSynth_artefacts/Release/VST3/Voice Synth.vst3
